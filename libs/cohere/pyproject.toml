@@ -19,9 +19,14 @@ types-pyyaml = ">=6.0.12.20240917"
 filelock = ">=4.2.4"
 
 [[tool.mypy.overrides]]
-module = ["numpy", "pytest", "pandas"]
+module = ["pytest", "pandas"]
 ignore_missing_imports = true
 
+[[tool.mypy.overrides]]
+module = ["numpy", "numpy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+follow_imports_for_stubs = true
 
 [tool.poetry.group.test]
 optional = true
